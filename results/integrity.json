@@ -1,0 +1,23 @@
+{
+  "datasets": {
+    "2009": {
+      "pages": 200,
+      "reference": 4034,
+      "evaluated_rows": 5780
+    },
+    "2010": {
+      "pages": 100,
+      "reference": 1629,
+      "evaluated_rows": 4572
+    },
+    "transkribus": {
+      "pages": 24,
+      "reference": 787,
+      "evaluated_rows": 3288
+    }
+  },
+  "unique_decoded_pages": 324,
+  "per_page_rows": 13640,
+  "conditions": 454,
+  "paired_contrasts": 446
+}

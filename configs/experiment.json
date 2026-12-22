@@ -1,0 +1,7 @@
+{
+  "seed": 207710,
+  "baselines": ["adaptive", "fixed", "projection", "components", "morphology"],
+  "ablations": ["no_cc", "no_touch", "no_overlap", "no_alignment", "local", "width_2x", "width_4x"],
+  "thresholds": [0.75, 0.90, 0.95],
+  "reid_max_edge": 1600
+}

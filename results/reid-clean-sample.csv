@@ -1,0 +1,13 @@
+dataset,suite,page,language,degradation,level,method,height,width,ms,worker_peak_mib,reference,predicted,fragmented,merged,mean_best_iou,matches_75,matches_90,matches_95
+reid,clean,279_2_a_28_0002,Bengali,clean,0,adaptive,1600,1068,17.437,114.05,20,26,1,0,0.48702575617106597,8,0,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,fixed,1600,1068,18.58,123.42,20,32,0,0,0.5570993732763966,10,0,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,projection,1600,1068,2.256,123.48,20,18,0,3,0.2547566817202765,3,1,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,components,1600,1068,5.681,123.59,20,131,5,2,0.6399428027067057,9,1,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,morphology,1600,1068,8.901,124.05,20,182,2,1,0.8006037292572031,16,9,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,no_cc,1600,1068,10.06,124.05,20,26,1,0,0.4633509985458571,8,0,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,no_touch,1600,1068,9.412,124.08,20,20,1,1,0.4283814573220761,6,0,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,no_overlap,1600,1068,14.056,124.08,20,23,1,1,0.44178635298163177,6,0,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,no_alignment,1600,1068,9.823,124.08,20,97,9,1,0.45487588496211995,7,2,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,local,1600,1068,70.273,125.3,20,72,2,1,0.4580059104250199,6,0,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,width_2x,1600,1068,16.391,125.38,20,30,1,1,0.5537458581085923,10,0,0
+reid,clean,279_2_a_28_0002,Bengali,clean,0,width_4x,1600,1068,16.066,125.38,20,25,1,0,0.4868723904016292,9,0,0

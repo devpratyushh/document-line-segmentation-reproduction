@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwritten Line Segmentation</title>
+<style>
+:root{color-scheme:light;--ink:#172536;--blue:#214c72;--muted:#465d6d;--rule:#c7d3dc;--paper:#f5f8fa}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:2.7rem clamp(1rem,4vw,3rem)}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.07;margin:.2em 0 .45em}
+h1{font-size:clamp(2.1rem,5vw,3.65rem)}h2{font-size:1.6rem}p{max-width:78ch;margin:.4rem 0 1rem;color:var(--muted)}
+form{border:1px solid var(--rule);border-radius:8px;background:white;padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
+label{display:grid;gap:.35rem;font-size:.85rem;font-weight:650}
+select,input,button{min-height:2.6rem;font:inherit;font-size:.9rem;border-radius:5px}
+input[type=file]{max-width:19rem;padding:.35rem 0}select{background:white;border:1px solid var(--rule);padding:.35rem .5rem;color:var(--ink)}
+button{border:1px solid var(--blue);background:var(--blue);color:white;padding:.35rem .8rem;cursor:pointer}
+button.secondary{background:white;color:var(--blue)}
+section{margin-top:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:1rem}
+figure{margin:0;background:white;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+figcaption{padding:.5rem .65rem;font-weight:650;font-size:.82rem;border-bottom:1px solid var(--rule)}
+img{display:block;width:100%;height:270px;object-fit:contain}
+.error{background:#fff4ef;border-left:3px solid #a23c2a;padding:.7rem}.table{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:.9rem;background:white}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+</style>
+</head>
+<body><main>
+<header><h1>Handwritten line segmentation</h1>
+<p>Inspect a 2017 strip-based reimplementation or compare it with classical baselines. Image processing runs locally.</p></header>
+<form method="post" enctype="multipart/form-data">
+<label>Document image<input name="image" type="file" accept="image/*"></label>
+<label>Algorithm<select name="method">
+{% for m in methods %}<option {% if m==method %}selected{% endif %} value="{{m}}">{{m.replace('_',' ').capitalize()}}</option>{% endfor %}
+</select></label>
+<label>Degradation<select name="degradation">
+{% for d in ['clean']+levels.keys()|list %}<option {% if d==degradation %}selected{% endif %} value="{{d}}">{{d.capitalize()}}</option>{% endfor %}
+</select></label>
+<label>Severity<select name="level">
+{% for l in [1,2,3] %}<option {% if l|string==request.form.get('level') %}selected{% endif %}>{{l}}</option>{% endfor %}
+</select></label>
+<button type="submit">Run segmentation</button>
+{% if example %}<button type="submit" class="secondary" name="example" value="1">Run Bengali example</button>{% endif %}
+</form>
+{% if issue %}<p role="alert" class="error">{{issue}}</p>{% endif %}
+{% if pictures %}<section><h2>Segmentation output</h2><p>{{performed}}</p><div class="grid">
+{% for title,data in pictures %}<figure><figcaption>{{title}}</figcaption><img alt="{{title}}" src="{{data}}"></figure>{% endfor %}
+</div></section>{% endif %}
+{% if metrics %}<section><h2>External benchmark results</h2>
+<p>Precomputed clean-page metrics. A one-to-one match requires labelled-ink IoU of at least 0.95. Historical Bengali scores use ink masks derived from the library annotations.</p>
+<div class="table"><table><thead><tr><th>Dataset</th><th>Algorithm</th><th>Pages</th><th>Pooled FM</th><th>Median ms</th></tr></thead><tbody>
+{% for r in metrics %}<tr><td>{{ {'2009':'ICDAR 2009','2010':'ICFHR 2010','reid':'REID2019','transkribus':'BL Transkribus'}[r.dataset] }}</td><td>{{ r.method.replace('_',' ') }}</td><td>{{r.pages}}</td><td>{{'%.2f'|format(100*r['95'].fm)}}%</td><td>{{'%.1f'|format(r.median_ms)}}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+</main></body></html>

@@ -1,0 +1,76 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,graphicx,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!45!black,pdftitle={Independent Computational Reproduction and Robustness Evaluation},pdfauthor={Pratyush Mishra}}
+\definecolor{ink}{HTML}{17344D}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\topic}[1]{\vspace{4pt}{\large\bfseries\color{ink}#1}\par\vspace{2pt}}
+\input{numbers.tex}
+\begin{document}
+{\color{ink}\rule{\linewidth}{1.3pt}}\par
+{\small\sffamily INDEPENDENT RESEARCH BRIEF}\par\vspace{3pt}
+{\fontsize{18}{20}\selectfont\bfseries\color{ink}\raggedright Independent Computational Reproduction\\and Robustness Evaluation of Multilingual\\Handwritten Document Line Segmentation\par}
+\vspace{1pt}
+{\large Pratyush Mishra}\par
+{\small Undergraduate Student Researcher, IIT Bhilai and IIT Bombay \hfill December 2026}\par\vspace{5pt}
+
+\topic{Research aim}
+I reconstructed the strip-based method of Biswas, Bhattacharya and Chaudhuri (2017) to test whether adaptive strip width and local component handling transfer across independently annotated collections. The chapter reports \textbf{97.99\% line F-measure (FM)}. Its 200-page language composition matches the ICDAR 2013 training release. The contest used a separate 150-page benchmark. The two organizer download links returned HTTP 404, so the results below assess external transfer.
+
+\topic{Reimplementation and scoring}
+Ten probe strips estimate the mean height $H$ of occupied projection runs and the mean gap $G$. The page is cut into strips of width $3(H+G)$. The method sets aside runs shorter than $H/3$, examines bands at least $2H$ high for touching or overlapping lines, and splits around a central projection valley. Neighbouring strips share labels through common connected components or vertical overlap. Short bands are then assigned to nearby lines. Binary scans retain their input ink. Grey images use a $3\times3$ mean filter and Otsu thresholding as a substitute for the cited binariser.
+
+A prediction and reference match at foreground-label intersection-over-union of at least 0.95. Detection rate (DR) divides the one-to-one match count by the reference count. Recognition accuracy (RA) divides it by the prediction count. Pooled FM is twice the match count divided by the sum of the two counts.
+
+\topic{Clean-page transfer}
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Cohort & Pages & Ref. lines & Adaptive FM & 95\% CI & Fixed FM \\
+\midrule
+\CleanRows
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+Intervals resample original pages. Adaptive DR and RA were \AdaptiveDRRA\ on the two handwriting cohorts, respectively. Fixed strips gained \FixedDeltas\ percentage points in pooled FM. Cohort differences prevent estimating the reproduction error for the published 97.99\%.
+
+\topic{What the ablations show}
+Removing residual overlap splitting reduced FM by \OverlapDeltas\ points on the handwriting sets. Removing cross-strip links fragmented labels into local bands and reduced FM to under 0.1\% on both. That ablation measures the dependence of the scoring representation on page-wide labels. Narrower strips helped the handwritten test sets observed here. Parameters were fixed before scoring and no performance-based configuration was selected.
+
+\topic{Sources and reproducibility}
+{\small
+Biswas, Bhattacharya and Chaudhuri (2017). \href{https://doi.org/10.1007/978-981-10-2107-7_10}{A robust scheme for extraction of text lines from handwritten documents}.\par
+Stamatopoulos et al. (2013). \href{https://doi.org/10.1109/ICDAR.2013.283}{ICDAR 2013 handwriting segmentation contest}.\par
+Kundu and Bhattacharya (2024). \href{https://doi.org/10.1007/978-3-031-70546-5_24}{YOLO assisted A* algorithm for robust line segmentation of degraded document images}.\par
+Repository entry points: \texttt{README.md}, \texttt{results/}, and \texttt{.venv/bin/python -m demo.server}.\par
+}
+\newpage
+{\color{ink}\rule{\linewidth}{1.0pt}}\par
+\topic{Robustness and failure analysis}
+The same 24 source pages per handwriting cohort received three severities of eight perturbations. Geometric transforms moved the labelled ink through the same warp. Page-level pairing avoids counting degraded copies as new source samples. 
+At $6^{\circ}$ rotation, adaptive FM fell from 81.62\% to 0.00\% at IoU 0.95, while it reached 28.06\% at IoU 0.75. All 405 lines still retained at least 95\% of their reference pixels after binarisation. Extra foreground and incorrect grouping can fail the strict score even when the ink survives.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{../figures/brief-robustness.pdf}\par
+{\small Figure 1. Adaptive and fixed strips on 24 ICFHR 2010 pages. The x-axis advances from clean to higher severity.}
+\end{center}
+
+\textbf{Observed failure.} On page 301 of ICFHR 2010, the adaptive method predicted 13 groups for 20 reference lines with zero matches at IoU 0.95. The fixed-strip method matched three. The adaptive result contained nine reference lines fragmented across predictions and nine predictions with substantial ink from multiple reference lines under the 10\% overlap diagnostic. The exploratory A* experiment started from strip-derived dividers. \PathNote
+
+\HistoricalNote
+
+\topic{Question for further investigation}
+Was the central valley search in section 3.4 limited to a fixed fraction of the band height, or was its search range defined using estimated line height? The distinction could affect tall-band splitting when adjacent lines have uneven spacing.
+
+\begin{center}
+\includegraphics[width=.62\linewidth,height=2.40in,keepaspectratio]{demo-screenshot.png}\par
+{\small Figure 2. Live segmentation of \href{https://doi.org/10.23636/506}{British Library Transkribus} page \texttt{14043\_c\_3\_0003} using adaptive strips. The demo produced 53 groups for 18 reference lines. The visible border ornaments illustrate how non-text ink enters the segmentation.}
+\end{center}
+\end{document}
