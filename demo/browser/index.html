@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwritten Line Segmentation</title>
+<link rel="stylesheet" href="demo.css">
+<script src="app.js" defer></script>
+</head>
+<body><main>
+<header><h1>Handwritten line segmentation</h1>
+<p>Run the strip-based reproduction or compare it with classical baselines. Images you select stay in your browser. The first run downloads the Python runtime.</p></header>
+<form>
+<label>Document image<input name="image" type="file" accept="image/*"></label>
+<label>Algorithm<select name="method">
+<option value="adaptive">Adaptive strips</option><option value="fixed">Fixed strips</option>
+<option value="projection">Global projection</option><option value="components">Component grouping</option>
+<option value="morphology">Morphology</option><option value="no_cc">Without component correction</option>
+<option value="no_touch">Without touching correction</option><option value="no_overlap">Without overlap correction</option>
+<option value="no_alignment">Without strip alignment</option><option value="local">Local threshold</option>
+<option value="width_2x">Width multiplier 2</option><option value="width_4x">Width multiplier 4</option>
+</select></label>
+<label>Degradation<select name="degradation">
+<option value="clean">Clean</option><option value="blur">Blur</option><option value="fade">Fade</option>
+<option value="illumination">Illumination</option><option value="gaussian">Gaussian noise</option>
+<option value="impulse">Impulse noise</option><option value="rotation">Rotation</option>
+<option value="skew">Skew</option><option value="bleed">Bleed-through</option>
+</select></label>
+<label>Severity<select name="level" disabled><option>1</option><option>2</option><option>3</option></select></label>
+<button type="submit">Run segmentation</button>
+<button type="submit" class="secondary" value="example">Run Bengali example</button>
+</form>
+<p id="status" role="status"></p>
+<p id="error" class="error" role="alert" hidden></p>
+<section id="output" hidden><h2>Segmentation output</h2><p id="summary"></p><div class="grid"></div></section>
+<section><h2>External benchmark results</h2>
+<p>Precomputed pooled F-measure on clean pages at a labelled-ink overlap threshold of 0.95. Historical print uses annotation-derived reference masks.</p>
+<div class="table"><table><thead><tr><th>Dataset</th><th>Algorithm</th><th>Pages</th><th>Pooled FM</th></tr></thead><tbody></tbody></table></div>
+<p id="benchmark-error" hidden>Benchmark results could not be loaded.</p>
+</section>
+<p><a href="https://doi.org/10.23636/506">British Library Bengali example source</a> ·
+<a href="https://github.com/devpratyushh/document-line-segmentation-reproduction">Code and research report</a></p>
+</main></body>
+</html>

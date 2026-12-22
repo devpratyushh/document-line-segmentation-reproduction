@@ -2,6 +2,8 @@
 
 Pratyush Mishra · Independent methodological reimplementation of Biswas, Bhattacharya and Chaudhuri (2017).
 
+**[Try the live demo](https://devpratyushh.github.io/document-line-segmentation-reproduction/)** · [Read the two-page report](output/pdf/brief.pdf)
+
 The chapter reported **97.99% line F-measure** on a collection whose stated composition matches the ICDAR 2013 training release. Both official 2013 download directories returned 404. The experiments here use two genuine older handwriting benchmarks and separately evaluate historical Bengali print with British Library line annotations. The published figure and the external scores describe different cohorts.
 
 | Clean benchmark | Pages | Reference lines | Adaptive FM95 | Fixed-strip FM95 |
@@ -60,6 +62,10 @@ MPLCONFIGDIR=experiments/cache/mpl .venv/bin/python -m scripts.brief_data
 ```
 
 ## Inspect an image
+
+The [live demo](https://devpratyushh.github.io/document-line-segmentation-reproduction/) runs the Python implementation in the browser. Try the public-domain Bengali example or select a document image, change the segmentation algorithm, and apply a degradation. Images stay in the browser. The first run downloads Python and OpenCV. The included sample is British Library Transkribus page `14043_c_3_0003`. [Dataset record](https://doi.org/10.23636/506)
+
+For local analysis:
 
 ```sh
 .venv/bin/python -m scripts.segment_image path/to/page.png experiments/cache/first-page
